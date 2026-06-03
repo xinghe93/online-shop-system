@@ -20,6 +20,11 @@ public class CartServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         String path = request.getPathInfo();
         try {
+            if ("/count".equals(path)) {
+                Long userId = (Long) request.getSession().getAttribute("userId");
+                ServletUtil.writeJson(response, ApiResponse.ok(cartService.countCart(userId)));
+                return;
+            }
             if (path == null || "/list".equals(path)) {
                 Long userId = (Long) request.getSession().getAttribute("userId");
                 int page = ServletUtil.getInt(request.getParameter("page"), 1);

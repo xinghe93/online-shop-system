@@ -4,6 +4,7 @@ import com.xinghe.shop.dao.UserDao;
 import com.xinghe.shop.dao.impl.UserDaoImpl;
 import com.xinghe.shop.entity.User;
 import com.xinghe.shop.service.UserService;
+import com.xinghe.shop.util.PasswordUtil;
 
 import java.sql.SQLException;
 
@@ -17,7 +18,7 @@ public class UserServiceImpl implements UserService {
         }
         try {
             User user = userDao.findByUsername(username.trim());
-            if (user == null || !password.equals(user.getPassword())) {
+            if (user == null || !PasswordUtil.matches(password, user.getPassword())) {
                 throw new IllegalArgumentException("用户名或密码错误");
             }
             user.setPassword(null);
@@ -40,6 +41,7 @@ public class UserServiceImpl implements UserService {
                 throw new IllegalArgumentException("用户名已存在");
             }
             user.setUsername(user.getUsername().trim());
+            user.setPassword(PasswordUtil.hash(user.getPassword()));
             long id = userDao.insert(user);
             User created = userDao.findById(id);
             created.setPassword(null);

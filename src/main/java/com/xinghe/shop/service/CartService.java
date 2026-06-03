@@ -10,4 +10,6 @@ public interface CartService {
     void deleteItem(Long userId, Long cartItemId);
 
     CartSummary listCart(Long userId, int page, int pageSize);
+
+    long countCart(Long userId);
 }

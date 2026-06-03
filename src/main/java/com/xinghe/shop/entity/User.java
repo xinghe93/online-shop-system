@@ -8,7 +8,6 @@ public class User {
     private String password;
     private String nickname;
     private String phone;
-    private String address;
     private LocalDateTime createdAt;
 
     public Long getId() {
@@ -49,14 +48,6 @@ public class User {
 
     public void setPhone(String phone) {
         this.phone = phone;
-    }
-
-    public String getAddress() {
-        return address;
-    }
-
-    public void setAddress(String address) {
-        this.address = address;
     }
 
     public LocalDateTime getCreatedAt() {

@@ -85,6 +85,16 @@ public class CartServiceImpl implements CartService {
         }
     }
 
+    @Override
+    public long countCart(Long userId) {
+        ensureUser(userId);
+        try {
+            return cartDao.countByUser(userId);
+        } catch (SQLException e) {
+            throw new RuntimeException("查询购物车数量失败", e);
+        }
+    }
+
     private void ensureUser(Long userId) {
         if (userId == null || userId <= 0) {
             throw new IllegalArgumentException("请先登录");

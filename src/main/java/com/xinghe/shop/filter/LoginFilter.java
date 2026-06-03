@@ -20,7 +20,7 @@ public class LoginFilter implements Filter {
         HttpServletResponse httpResponse = (HttpServletResponse) response;
         HttpSession session = httpRequest.getSession(false);
         if (session == null || session.getAttribute("userId") == null) {
-            ServletUtil.writeError(httpResponse, HttpServletResponse.SC_UNAUTHORIZED, "请先登录后再操作购物车");
+            ServletUtil.writeError(httpResponse, HttpServletResponse.SC_UNAUTHORIZED, "请先登录后再操作");
             return;
         }
         chain.doFilter(request, response);

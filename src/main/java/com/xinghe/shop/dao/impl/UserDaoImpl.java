@@ -48,7 +48,7 @@ public class UserDaoImpl implements UserDao {
 
     @Override
     public long insert(User user) throws SQLException {
-        String sql = "INSERT INTO user (username, password, nickname, phone, address) VALUES (?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO user (username, password, nickname, phone) VALUES (?, ?, ?, ?)";
         Connection connection = null;
         PreparedStatement statement = null;
         ResultSet keys = null;
@@ -59,7 +59,6 @@ public class UserDaoImpl implements UserDao {
             statement.setString(2, user.getPassword());
             statement.setString(3, user.getNickname());
             statement.setString(4, user.getPhone());
-            statement.setString(5, user.getAddress());
             statement.executeUpdate();
             keys = statement.getGeneratedKeys();
             if (keys.next()) {
@@ -79,7 +78,6 @@ public class UserDaoImpl implements UserDao {
         user.setPassword(resultSet.getString("password"));
         user.setNickname(resultSet.getString("nickname"));
         user.setPhone(resultSet.getString("phone"));
-        user.setAddress(resultSet.getString("address"));
         Timestamp createdAt = resultSet.getTimestamp("created_at");
         user.setCreatedAt(createdAt == null ? null : createdAt.toLocalDateTime());
         return user;
