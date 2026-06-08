@@ -26,7 +26,8 @@ public class ProductServlet extends HttpServlet {
             int page = ServletUtil.getInt(request.getParameter("page"), 1);
             int pageSize = ServletUtil.getInt(request.getParameter("pageSize"), 8);
             String keyword = request.getParameter("keyword");
-            ServletUtil.writeJson(response, ApiResponse.ok(productService.listProducts(page, pageSize, keyword)));
+            String category = request.getParameter("category");
+            ServletUtil.writeJson(response, ApiResponse.ok(productService.listProducts(page, pageSize, keyword, category)));
         } catch (IllegalArgumentException e) {
             ServletUtil.writeError(response, HttpServletResponse.SC_BAD_REQUEST, e.getMessage());
         } catch (RuntimeException e) {

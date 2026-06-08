@@ -58,7 +58,7 @@
         :key="cat"
         class="category-chip"
         :class="{ active: activeCategory === cat }"
-        @click="activeCategory = cat"
+        @click="handleCategoryChange(cat)"
       >
         {{ cat }}
       </button>
@@ -167,6 +167,7 @@ const products = ref([])
 const quantities = reactive({})
 const skeletonCount = 8
 const activeCategory = ref('全部')
+const categoryTabs = ['全部', '数码', '食品', '家居']
 
 const query = reactive({
   page: 1,
@@ -192,15 +193,8 @@ const carouselItems = computed(() => {
     imageUrl: ''
   }]
 })
-const categoryTabs = computed(() => {
-  const names = products.value
-    .map(product => product.categoryName)
-    .filter(Boolean)
-  return ['全部', ...Array.from(new Set(names))]
-})
 const visibleProducts = computed(() => {
-  if (activeCategory.value === '全部') return products.value
-  return products.value.filter(product => product.categoryName === activeCategory.value)
+  return products.value
 })
 
 function scrollToGrid() {
@@ -212,6 +206,9 @@ async function loadProducts() {
   try {
     const params = { ...query }
     if (!params.keyword) delete params.keyword
+    if (activeCategory.value !== '全部') {
+      params.category = activeCategory.value
+    }
     const res = await fetchProducts(params)
     const page = res.data
     products.value = page.records || []
@@ -257,6 +254,12 @@ function increaseQuantity(product) {
 function handleReset() {
   query.keyword = ''
   activeCategory.value = '全部'
+  query.page = 1
+  loadProducts()
+}
+
+function handleCategoryChange(category) {
+  activeCategory.value = category
   query.page = 1
   loadProducts()
 }

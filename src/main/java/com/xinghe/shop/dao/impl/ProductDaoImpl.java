@@ -14,12 +14,14 @@ import java.util.List;
 
 public class ProductDaoImpl implements ProductDao {
     @Override
-    public List<Product> findPage(int offset, int pageSize, String keyword) throws SQLException {
+    public List<Product> findPage(int offset, int pageSize, String keyword, String category) throws SQLException {
         String sql = """
                 SELECT p.*, c.name AS category_name
                 FROM product p
                 LEFT JOIN category c ON p.category_id = c.id
-                WHERE p.status = 1 AND (? IS NULL OR p.name LIKE ?)
+                WHERE p.status = 1
+                  AND (? IS NULL OR p.name LIKE ?)
+                  AND (? IS NULL OR c.name = ?)
                 ORDER BY p.id DESC
                 LIMIT ? OFFSET ?
                 """;
@@ -31,10 +33,13 @@ public class ProductDaoImpl implements ProductDao {
             connection = JdbcUtil.getConnection();
             statement = connection.prepareStatement(sql);
             String likeKeyword = keyword == null || keyword.isBlank() ? null : "%" + keyword.trim() + "%";
+            String categoryName = category == null || category.isBlank() || "全部".equals(category.trim()) ? null : category.trim();
             statement.setString(1, likeKeyword);
             statement.setString(2, likeKeyword);
-            statement.setInt(3, pageSize);
-            statement.setInt(4, offset);
+            statement.setString(3, categoryName);
+            statement.setString(4, categoryName);
+            statement.setInt(5, pageSize);
+            statement.setInt(6, offset);
             resultSet = statement.executeQuery();
             while (resultSet.next()) {
                 products.add(mapProduct(resultSet));
@@ -46,8 +51,15 @@ public class ProductDaoImpl implements ProductDao {
     }
 
     @Override
-    public long count(String keyword) throws SQLException {
-        String sql = "SELECT COUNT(*) FROM product WHERE status = 1 AND (? IS NULL OR name LIKE ?)";
+    public long count(String keyword, String category) throws SQLException {
+        String sql = """
+                SELECT COUNT(*)
+                FROM product p
+                LEFT JOIN category c ON p.category_id = c.id
+                WHERE p.status = 1
+                  AND (? IS NULL OR p.name LIKE ?)
+                  AND (? IS NULL OR c.name = ?)
+                """;
         Connection connection = null;
         PreparedStatement statement = null;
         ResultSet resultSet = null;
@@ -55,8 +67,11 @@ public class ProductDaoImpl implements ProductDao {
             connection = JdbcUtil.getConnection();
             statement = connection.prepareStatement(sql);
             String likeKeyword = keyword == null || keyword.isBlank() ? null : "%" + keyword.trim() + "%";
+            String categoryName = category == null || category.isBlank() || "全部".equals(category.trim()) ? null : category.trim();
             statement.setString(1, likeKeyword);
             statement.setString(2, likeKeyword);
+            statement.setString(3, categoryName);
+            statement.setString(4, categoryName);
             resultSet = statement.executeQuery();
             resultSet.next();
             return resultSet.getLong(1);

@@ -89,4 +89,16 @@ INSERT INTO product (category_id, name, description, image_url, price, stock) VA
 (2, '每日坚果礼盒', '混合坚果，独立小包装。', '/products/nuts.png', 89.90, 120),
 (2, '手冲咖啡豆', '中度烘焙，果香明显。', '/products/coffee.png', 68.00, 60),
 (3, '护眼台灯', '三档亮度，USB 供电。', '/products/lamp.png', 129.00, 36),
-(3, '收纳置物架', '免打孔安装，适合宿舍。', '/products/shelf.png', 59.90, 95);
+(3, '收纳置物架', '免打孔安装，适合宿舍。', '/products/shelf.png', 59.90, 95),
+(1, '便携充电宝', '轻薄机身，支持快充，出门随手带。', '/products/power-bank.png', 159.00, 72),
+(1, '桌面无线充', '低温快充，适合床头和办公桌。', '/products/wireless-charger.png', 139.00, 58),
+(1, '降噪入耳耳机', '通勤降噪，佩戴稳定，音色清爽。', '/products/noise-earbuds.png', 259.00, 42),
+(1, '蓝牙小音箱', '小体积大音量，适合露营和房间播放。', '/products/bluetooth-speaker.png', 188.00, 66),
+(2, '燕麦脆片', '低糖配方，酸奶和牛奶都很搭。', '/products/granola.png', 39.90, 140),
+(2, '黑巧礼盒', '醇厚可可风味，独立小块包装。', '/products/dark-chocolate.png', 76.00, 88),
+(2, '花果茶包', '冷泡热泡都适合，果香轻盈。', '/products/fruit-tea.png', 49.90, 110),
+(2, '蜂蜜曲奇', '酥松口感，下午茶常备小点心。', '/products/honey-cookies.png', 52.00, 96),
+(3, '香薰夜灯', '柔和暖光，适合睡前放松。', '/products/aroma-night-lamp.png', 169.00, 38),
+(3, '棉麻抱枕', '亲肤面料，给沙发和床头增加层次。', '/products/linen-cushion.png', 45.00, 100),
+(3, '桌面收纳盒', '分区清晰，整理文具和小物更顺手。', '/products/desk-storage-box.png', 69.90, 84),
+(3, '陶瓷马克杯', '厚实杯壁，适合咖啡、茶和热牛奶。', '/products/ceramic-mug.png', 58.00, 76);

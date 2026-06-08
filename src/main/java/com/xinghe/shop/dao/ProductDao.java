@@ -6,9 +6,9 @@ import java.sql.SQLException;
 import java.util.List;
 
 public interface ProductDao {
-    List<Product> findPage(int offset, int pageSize, String keyword) throws SQLException;
+    List<Product> findPage(int offset, int pageSize, String keyword, String category) throws SQLException;
 
-    long count(String keyword) throws SQLException;
+    long count(String keyword, String category) throws SQLException;
 
     Product findById(Long id) throws SQLException;
 }

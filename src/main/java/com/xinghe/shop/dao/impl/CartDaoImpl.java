@@ -124,7 +124,7 @@ public class CartDaoImpl implements CartDao {
                 FROM cart ci
                 INNER JOIN product p ON ci.product_id = p.id
                 WHERE ci.user_id = ?
-                ORDER BY ci.updated_at DESC
+                ORDER BY ci.created_at DESC, ci.id DESC
                 LIMIT ? OFFSET ?
                 """;
         List<CartItem> items = new ArrayList<>();

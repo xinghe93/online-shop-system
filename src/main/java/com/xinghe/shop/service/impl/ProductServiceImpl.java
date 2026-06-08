@@ -13,13 +13,13 @@ public class ProductServiceImpl implements ProductService {
     private final ProductDao productDao = new ProductDaoImpl();
 
     @Override
-    public PageResult<Product> listProducts(int page, int pageSize, String keyword) {
+    public PageResult<Product> listProducts(int page, int pageSize, String keyword, String category) {
         int safePage = Math.max(page, 1);
         int safePageSize = Math.min(Math.max(pageSize, 1), 50);
         int offset = (safePage - 1) * safePageSize;
         try {
-            long total = productDao.count(keyword);
-            List<Product> products = productDao.findPage(offset, safePageSize, keyword);
+            long total = productDao.count(keyword, category);
+            List<Product> products = productDao.findPage(offset, safePageSize, keyword, category);
             return new PageResult<>(products, safePage, safePageSize, total);
         } catch (SQLException e) {
             throw new RuntimeException("查询商品列表失败", e);
